@@ -1,9 +1,5 @@
 #include <iostream>
 using namespace std;
-
-// One vehicle is one node of the AVL tree
-// The vehicle ID is the key: smaller ID goes to the left, bigger ID goes to the right
-// AVL tree is a BST that balances itself, so it never becomes a long line
 struct Vehicle
 {
     int id;
@@ -18,10 +14,6 @@ struct Vehicle
 };
 
 Vehicle* root = NULL;
-
-
-// This function gives the height of a node
-// Height means how many levels are below this node
 int getHeight(Vehicle* node)
 {
     if (node == NULL)
@@ -34,7 +26,6 @@ int getHeight(Vehicle* node)
     }
 }
 
-// This function updates the height of a node after insert or delete
 void updateHeight(Vehicle* node)
 {
     int leftHeight = getHeight(node->left);
@@ -49,9 +40,6 @@ void updateHeight(Vehicle* node)
     }
 }
 
-// This function gives the balance factor of a node
-// Balance factor = height of left side - height of right side
-// In AVL tree it must stay -1, 0 or 1
 int getBalance(Vehicle* node)
 {
     if (node == NULL)
@@ -67,8 +55,6 @@ int getBalance(Vehicle* node)
     }
 }
 
-// This function does right rotation
-// It is used when the left side becomes too heavy
 Vehicle* rotateRight(Vehicle* y)
 {
     Vehicle* x = y->left;
@@ -83,8 +69,6 @@ Vehicle* rotateRight(Vehicle* y)
     return x;
 }
 
-// This function does left rotation
-// It is used when the right side becomes too heavy
 Vehicle* rotateLeft(Vehicle* x)
 {
     Vehicle* y = x->right;
@@ -99,8 +83,6 @@ Vehicle* rotateLeft(Vehicle* x)
     return y;
 }
 
-// This function places a new vehicle in the tree at the correct place
-// It follows the rule: smaller ID goes left, bigger ID goes right
 Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
 {
     if (node == NULL)
@@ -129,8 +111,6 @@ Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
 
         updateHeight(node);
         int balance = getBalance(node);
-
-        // Left Left case: left side heavy, new vehicle went to left of left child
         if (balance > 1)
         {
             if (newVehicle->id < node->left->id)
@@ -139,7 +119,7 @@ Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
             }
             else
             {
-                // Left Right case
+          
                 node->left = rotateLeft(node->left);
                 return rotateRight(node);
             }
@@ -150,12 +130,12 @@ Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
             {
                 if (newVehicle->id > node->right->id)
                 {
-                    // Right Right case
+                   
                     return rotateLeft(node);
                 }
                 else
                 {
-                    // Right Left case
+                  
                     node->right = rotateRight(node->right);
                     return rotateLeft(node);
                 }
@@ -168,7 +148,6 @@ Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
     }
 }
 
-// This function adds a new vehicle to the tree
 void addVehicle()
 {
     Vehicle* newVehicle = new Vehicle();
@@ -190,7 +169,6 @@ void addVehicle()
     cout << "Vehicle added." << endl;
 }
 
-// This function shows one vehicle in one line
 void showOneVehicle(Vehicle* vehicle)
 {
     cout << vehicle->id << " | " << vehicle->plate << " | " << vehicle->owner << " | " << vehicle->type << " | ";
@@ -205,8 +183,6 @@ void showOneVehicle(Vehicle* vehicle)
     cout << endl;
 }
 
-// This function visits the tree in order: left, then node, then right
-// Inorder visit shows the vehicles in sorted order of ID
 void showInOrder(Vehicle* node)
 {
     if (node == NULL)
@@ -221,7 +197,6 @@ void showInOrder(Vehicle* node)
     }
 }
 
-// This function shows all vehicles in the parking, in sorted order of ID
 void showAllVehicles()
 {
     if (root == NULL)
