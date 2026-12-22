@@ -20,17 +20,6 @@ Example: entry day 1, exit day 4 = Rs 200 fee.
 
 All three files have the same menu. Only the data structure is different.
 
-## How to Run
-
-Open Terminal and run one file at a time:
-
-```bash
-g++ parking-ds1.cpp -o parking-ds1.exe
-./parking-ds1.exe
-```
-
-Same way for `parking-ds2.cpp` and `parking-ds3-avl.cpp`.
-
 ## Conclusion
 
 Linked List is slowest. BST is fast. AVL Tree is best because it balances itself and search always stays fast.
