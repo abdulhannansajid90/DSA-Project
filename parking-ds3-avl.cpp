@@ -209,8 +209,6 @@ void showAllVehicles()
     }
 }
 
-// This function finds a vehicle by its ID using the tree rule
-// It returns the pointer to the vehicle if found, otherwise it returns NULL
 Vehicle* findVehicle(Vehicle* node, int searchId)
 {
     if (node == NULL)
@@ -237,7 +235,6 @@ Vehicle* findVehicle(Vehicle* node, int searchId)
     }
 }
 
-// This function searches for a vehicle by ID and shows its details
 void searchVehicle()
 {
     int searchId;
@@ -268,7 +265,6 @@ void searchVehicle()
     }
 }
 
-// This function marks a vehicle as entered (parked) and saves the entry day
 void vehicleEntry()
 {
     int searchId;
@@ -299,8 +295,6 @@ void vehicleEntry()
     }
 }
 
-// This function marks a vehicle as exited and calculates the parking fee
-// Fee rule: first day is free, then Rs 100 per extra day
 void vehicleExit()
 {
     int searchId;
@@ -355,8 +349,6 @@ void vehicleExit()
     }
 }
 
-// This function finds the smallest vehicle in a tree
-// The smallest ID is the leftmost node, so we keep going left
 Vehicle* findSmallest(Vehicle* node)
 {
     Vehicle* temp = node;
@@ -367,9 +359,6 @@ Vehicle* findSmallest(Vehicle* node)
     return temp;
 }
 
-// This function deletes a vehicle from the AVL tree by its ID
-// Three cases: no child, one child, two children
-// After delete, height is updated and rotation is done if tree becomes unbalanced
 Vehicle* deleteNode(Vehicle* node, int searchId)
 {
     if (node == NULL)
@@ -462,7 +451,6 @@ Vehicle* deleteNode(Vehicle* node, int searchId)
     }
 }
 
-// This function deletes a vehicle by its ID
 void deleteVehicle()
 {
     int searchId;
@@ -488,7 +476,6 @@ void deleteVehicle()
     }
 }
 
-// This function counts how many vehicles are in the tree
 int countNodes(Vehicle* node)
 {
     if (node == NULL)
@@ -504,7 +491,6 @@ int countNodes(Vehicle* node)
     }
 }
 
-// This function counts how many vehicles are in the parking
 void countVehicles()
 {
     int count = countNodes(root);
