@@ -1,7 +1,6 @@
 #include <iostream>
 using namespace std;
 
-// One vehicle is one node of the linked list
 struct Vehicle
 {
     int id;
@@ -15,7 +14,6 @@ struct Vehicle
 
 Vehicle* head = NULL;
 
-// This function adds a new vehicle at the end of the list
 void addVehicle()
 {
     Vehicle* newVehicle = new Vehicle();
@@ -47,7 +45,6 @@ void addVehicle()
     cout << "Vehicle added." << endl;
 }
 
-// This function shows all vehicles in the parking
 void showAllVehicles()
 {
     if (head == NULL)
@@ -74,8 +71,6 @@ void showAllVehicles()
     }
 }
 
-// This function finds a vehicle by its ID and shows its details
-// It returns the pointer to the vehicle if found, otherwise it returns NULL
 Vehicle* findVehicle(int searchId)
 {
     Vehicle* temp = head;
@@ -90,7 +85,6 @@ Vehicle* findVehicle(int searchId)
     return NULL;
 }
 
-// This function searches for a vehicle by ID and shows its details
 void searchVehicle()
 {
     int searchId;
@@ -121,7 +115,6 @@ void searchVehicle()
     }
 }
 
-// This function marks a vehicle as entered (parked) and saves the entry day
 void vehicleEntry()
 {
     int searchId;
@@ -152,8 +145,6 @@ void vehicleEntry()
     }
 }
 
-// This function marks a vehicle as exited and calculates the parking fee
-// Fee rule: first day is free, then Rs 100 per extra day
 void vehicleExit()
 {
     int searchId;
@@ -208,7 +199,6 @@ void vehicleExit()
     }
 }
 
-// This function deletes a vehicle from the list by its ID
 void deleteVehicle()
 {
     int searchId;
@@ -254,7 +244,6 @@ void deleteVehicle()
     }
 }
 
-// This function counts how many vehicles are in the parking
 void countVehicles()
 {
     int count = 0;
