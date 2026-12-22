@@ -1,8 +1,6 @@
 #include <iostream>
 using namespace std;
 
-// One vehicle is one node of the binary search tree
-// The vehicle ID is the key: smaller ID goes to the left, bigger ID goes to the right
 struct Vehicle
 {
     int id;
@@ -17,8 +15,6 @@ struct Vehicle
 
 Vehicle* root = NULL;
 
-// This function places a new vehicle in the tree at the correct place
-// It follows the rule: smaller ID goes left, bigger ID goes right
 Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
 {
     if (node == NULL)
@@ -47,7 +43,6 @@ Vehicle* insertNode(Vehicle* node, Vehicle* newVehicle)
     }
 }
 
-// This function adds a new vehicle to the tree
 void addVehicle()
 {
     Vehicle* newVehicle = new Vehicle();
@@ -68,7 +63,6 @@ void addVehicle()
     cout << "Vehicle added." << endl;
 }
 
-// This function shows one vehicle in one line
 void showOneVehicle(Vehicle* vehicle)
 {
     cout << vehicle->id << " | " << vehicle->plate << " | " << vehicle->owner << " | " << vehicle->type << " | ";
@@ -83,8 +77,6 @@ void showOneVehicle(Vehicle* vehicle)
     cout << endl;
 }
 
-// This function visits the tree in order: left, then node, then right
-// Inorder visit shows the vehicles in sorted order of ID
 void showInOrder(Vehicle* node)
 {
     if (node == NULL)
@@ -99,7 +91,6 @@ void showInOrder(Vehicle* node)
     }
 }
 
-// This function shows all vehicles in the parking, in sorted order of ID
 void showAllVehicles()
 {
     if (root == NULL)
@@ -112,8 +103,6 @@ void showAllVehicles()
     }
 }
 
-// This function finds a vehicle by its ID using the tree rule
-// It returns the pointer to the vehicle if found, otherwise it returns NULL
 Vehicle* findVehicle(Vehicle* node, int searchId)
 {
     if (node == NULL)
@@ -140,7 +129,6 @@ Vehicle* findVehicle(Vehicle* node, int searchId)
     }
 }
 
-// This function searches for a vehicle by ID and shows its details
 void searchVehicle()
 {
     int searchId;
@@ -171,7 +159,6 @@ void searchVehicle()
     }
 }
 
-// This function marks a vehicle as entered (parked) and saves the entry day
 void vehicleEntry()
 {
     int searchId;
@@ -202,8 +189,6 @@ void vehicleEntry()
     }
 }
 
-// This function marks a vehicle as exited and calculates the parking fee
-// Fee rule: first day is free, then Rs 100 per extra day
 void vehicleExit()
 {
     int searchId;
@@ -258,8 +243,6 @@ void vehicleExit()
     }
 }
 
-// This function finds the smallest vehicle in a tree
-// The smallest ID is the leftmost node, so we keep going left
 Vehicle* findSmallest(Vehicle* node)
 {
     Vehicle* temp = node;
@@ -270,9 +253,6 @@ Vehicle* findSmallest(Vehicle* node)
     return temp;
 }
 
-// This function deletes a vehicle from the tree by its ID
-// Three cases: no child (just remove it), one child (replace it with the child),
-// two children (replace it with the smallest vehicle from its right side)
 Vehicle* deleteNode(Vehicle* node, int searchId)
 {
     if (node == NULL)
@@ -325,7 +305,6 @@ Vehicle* deleteNode(Vehicle* node, int searchId)
     }
 }
 
-// This function deletes a vehicle by its ID
 void deleteVehicle()
 {
     int searchId;
@@ -351,7 +330,6 @@ void deleteVehicle()
     }
 }
 
-// This function counts how many vehicles are in the tree
 int countNodes(Vehicle* node)
 {
     if (node == NULL)
@@ -367,7 +345,6 @@ int countNodes(Vehicle* node)
     }
 }
 
-// This function counts how many vehicles are in the parking
 void countVehicles()
 {
     int count = countNodes(root);
